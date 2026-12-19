@@ -1,0 +1,86 @@
+@charset "UTF-8";
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  line-height: 1.5;
+}
+
+h1{
+  padding: 20px;
+  color: white;
+  background-color: black;
+  width: 1200px;
+  height: auto;
+}
+.site_info21{
+  list-style-type: none;
+}
+body {
+  margin: 50px 70px 60px 70px;
+  font-family: "Playfair Display", serif;
+  padding: 0;
+  box-sizing: border-box;
+}
+img {
+    margin-top: 10px;
+    width: 600px;
+    height: auto;
+}
+.nav_list a{
+  font-size: 18px;
+}
+nav{
+  display: flex;
+  gap: 20px;
+  padding-top: 10px
+
+}
+h1 {
+  font-size: 30px;
+}
+h2 {
+  margin-top: 10px;
+  margin-bottom: 5px;
+  font-size: 22px;
+}
+p {
+  font-size: 16px;
+  font-weight: 400;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+table, th, td {
+  border: 1px solid black;
+  border-collapse: collapse;
+  text-align: center;
+}
+#about{
+   margin-top: 10px;
+   margin-bottom: 3px;
+}
+#contacts{
+    margin-top: 20px;
+    text-align: center;
+    color: white;
+    box-sizing: border-box;
+    background-color: black;
+    height: 75px;
+    display: flex;
+    justify-content: center;
+}
+#contacts a {
+    color: white;
+}
+a {
+  font-size: 16px;
+  margin-top: 10px;
+  text-decoration: none;
+  color: #000000;
+}
+a:hover {
+  color: #fcd261;
+}
+#contacts a:hover {
+    color: #fcd261;
+}
