@@ -1,0 +1,140 @@
+<!DOCTYPE html> 
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="noindex" />
+	<title>Лабораторная работа № 4, основы веб технологий, Фролов Алексий Игоревич 251-351. | FoodConstruct.com</title>
+    
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Slabo+13px&display=swap" rel="stylesheet">
+
+	<link rel="stylesheet" href="styles/FAStyle4.css">
+    <script src="scripts/dishes.js" defer></script>
+    <script src="scripts/menu.js" defer></script>
+    <script src="scripts/order.js" defer></script>
+</head>
+<body>
+    <header class="header">
+            <h1 class="header__title">Food Construct</h1>
+            <nav class="nav_list">
+                <a href="FrolovAleksii_lab1.html">О нас</a>
+                <a href="FrolovAleksii_lab2.html" id="active">Собрать ланч</a>
+                <a href="about.html">Заказы</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+        </header>
+    <main class="site">
+        <section>
+            <h2>Выберите суп</h2>
+            <div class="bluda" data-menu-category="soup"></div>
+        </section>
+
+        <section>
+            <h2>Выберите главное блюдо</h2>
+            <div class="bluda" data-menu-category="main"></div>
+        </section>
+
+        <section>
+            <h2>Выберите напиток</h2>
+            <div class="bluda" data-menu-category="drink"></div>
+        </section>
+        <section class="order-form"> 
+            <h2>Оформление заказа</h2>
+            <form action="https://httpbin.org/post" method="post"> 
+                <div class="form-columns">
+                    <div class="order-block">
+                        <h3>Ваш заказ</h3>
+                        <p id="order-empty">Ничего не выбрано</p>
+                        <div id="order-list"></div>
+                        <div id="order-total" hidden>
+                        Стоимость заказа:
+                        <span id="total-price">0</span> ₽
+                        </div>
+
+                        <label for="comment">Комментарий к заказу</label>
+                        <textarea
+                        name="comment"
+                        id="comment"
+                        rows="5"
+                        placeholder="Например, убрать лук">
+                        </textarea>
+                    </div>
+                    <div class="customer-block"> 
+                        <h3>Ваши данные</h3> 
+                        <label for="name">Имя</label>
+                        <input
+                            type="text" 
+                            name="name" 
+                            id="name" 
+                            required placeholder="Ваше имя"> 
+                        <label for="email">Email</label> 
+                        <input 
+                            type="email" 
+                            name="email" 
+                            id="email" 
+                            required placeholder="example@mail.ru"> 
+                        <div class="checkbox-row"> 
+                        <input 
+                            type="checkbox" 
+                            name="newsletter" 
+                            id="newsletter" 
+                            checked> 
+                        <label 
+                            for="newsletter"> Получать информацию о новых блюдах и акциях 
+                        </label> 
+                    </div> 
+                    <label for="phone">Телефон</label> 
+                    <input 
+                        type="tel" 
+                        name="phone" 
+                        id="phone" 
+                        required placeholder="+7 (___) ___-__-__"> 
+                    <label for="address">Адрес доставки</label> 
+                    <input 
+                        type="text" 
+                        name="address" 
+                        id="address" 
+                        required placeholder="Улица, дом, квартира"> 
+                    <p class="delivery-title">Время доставки</p> 
+                    <div class="radio-row"> 
+                        <input 
+                            type="radio" 
+                            name="delivery_type" 
+                            id="asap" 
+                            value="asap" 
+                            required> 
+                        <label for="asap">Как можно скорее</label> 
+                    </div> 
+                    <div class="radio-row"> 
+                        <input 
+                            type="radio" 
+                            name="delivery_type" 
+                            id="exact-time" 
+                            value="exact"> 
+                        <label for="exact-time">К указанному времени</label> 
+                    </div> 
+                        <label for="delivery-time">Укажите время доставки</label>
+                        <input 
+                            type="time" 
+                            name="delivery_time" 
+                            id="delivery-time" 
+                            min="07:00" max="23:00" 
+                            step="300"> 
+                        <div class="buttons"> 
+                            <button type="reset">Сбросить</button> 
+                            <button type="submit">Отправить</button> 
+                        </div> 
+                    </div> 
+                </div> 
+            </form> 
+        </section>
+        </main>
+        <footer id="contacts"> 
+                <p class="contact1">Позвонить нам: &nbsp; </p>
+                <p>   </p>
+                <a href="tel:+70000000000">+7-000-000-00-00</a>
+        </footer>
+</body>
+</html>
