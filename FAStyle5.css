@@ -1,0 +1,387 @@
+@charset "UTF-8";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    line-height: 1.5;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 50px 70px 60px;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Playfair Display", serif;
+}
+
+h1 {
+    width: 100%;
+    max-width: 1200px;
+    padding: 20px;
+    color: white;
+    background-color: black;
+    font-size: 30px;
+}
+
+.site {
+    flex: 1;
+}
+
+.nav_list a {
+    font-size: 18px;
+}
+
+nav {
+    display: flex;
+    gap: 15px;
+    padding-top: 10px;
+    flex-wrap: wrap;
+}
+
+#active {
+    color: tomato;
+}
+
+a {
+    color: black;
+    text-decoration: none;
+}
+
+a:hover {
+    color: tomato;
+}
+
+h2 {
+    margin-top: 20px;
+    margin-bottom: 16px;
+}
+
+.menu-section {
+    margin-bottom: 34px;
+}
+
+/* Блоки фильтров */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+/* Кнопки фильтров */
+.filter-btn {
+    padding: 8px 18px;
+    border: 1px solid #d8d8d8;
+    border-radius: 22px;
+    background: #f1eee9;
+    color: #222;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+/* Наведение и активный фильтр */
+.filter-btn:hover,
+.filter-btn.active {
+    border-color: tomato;
+    background-color: tomato;
+    color: white;
+}
+
+/* Сетка карточек блюд */
+.bluda {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 1200px;
+}
+
+/* Карточка блюда */
+.bludo {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 24px;
+    border: 2px solid transparent;
+    border-radius: 28px;
+    background-color: white;
+    cursor: pointer;
+    filter: drop-shadow(8px 10px 18px rgba(0, 0, 0, 0.12));
+}
+
+.bludo:hover {
+    border-color: tomato;
+}
+
+/* Изображение блюда */
+.bludo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 20px;
+    background-color: #f1eee9;
+}
+
+/* Цена */
+.bludo .price {
+    margin-top: 10px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Название */
+.bludo .dish-name {
+    margin-top: 4px;
+    font-size: 18px;
+}
+
+/* Вес или объём */
+.bludo .weight {
+    margin-top: auto;
+    padding-top: 10px;
+    color: gray;
+}
+
+/* Кнопка добавления блюда */
+.bludo button {
+    margin-top: 12px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background-color: #f1eee9;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.bludo:hover button,
+.bludo button:hover {
+    background-color: tomato;
+    color: white;
+}
+
+/* Форма заказа */
+.order-form {
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.order-form h2 {
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+/* Две колонки формы */
+.form-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+/* Левая и правая колонки */
+.order-block,
+.customer-block {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.order-block h3,
+.customer-block h3 {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+.order-block label,
+.customer-block label {
+    margin-bottom: 6px;
+    font-size: 16px;
+}
+
+/* Поля ввода */
+select,
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="time"],
+textarea {
+    width: 100%;
+    min-height: 42px;
+    margin-bottom: 18px;
+    padding: 8px 10px;
+    border: 1px solid #999;
+    border-radius: 4px;
+    font-family: "Playfair Display", serif;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Чекбокс и переключатели */
+.checkbox-row,
+.radio-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.checkbox-row input,
+.radio-row input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.checkbox-row label,
+.radio-row label {
+    margin: 0;
+}
+
+.delivery-title {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+/* Кнопки формы */
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.buttons button {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button[type="reset"] {
+    background: #ddd;
+}
+
+button[type="submit"] {
+    background: tomato;
+    color: white;
+}
+
+/* Состав заказа */
+#order-list {
+    margin-bottom: 12px;
+}
+
+.order-category {
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e2e2;
+}
+
+.order-category h4 {
+    margin-bottom: 4px;
+}
+
+/* Итоговая стоимость */
+#order-total {
+    margin: 10px 0 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Подвал */
+#contacts {
+    min-height: 75px;
+    margin-top: 30px;
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    background-color: black;
+    color: white;
+    text-align: center;
+}
+
+#contacts a {
+    color: white;
+}
+
+#contacts a:hover {
+    color: tomato;
+}
+
+/* Планшеты */
+@media (max-width: 1000px) {
+    body {
+        margin: 32px 32px 40px;
+    }
+
+    .bluda {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .form-columns {
+        gap: 24px;
+    }
+}
+
+/* Небольшие экраны */
+@media (max-width: 800px) {
+    .form-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Мобильные устройства */
+@media (max-width: 600px) {
+    body {
+        margin: 18px 14px 28px;
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .nav_list a {
+        font-size: 22px;
+    }
+
+    section h2 {
+        text-align: center;
+    }
+
+    .filters {
+        justify-content: center;
+    }
+
+    .bluda {
+        grid-template-columns: 1fr;
+    }
+
+    .bludo {
+        padding: 20px;
+    }
+}
