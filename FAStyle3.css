@@ -1,0 +1,258 @@
+@charset "UTF-8";
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  line-height: 1.5;
+}
+h1 {
+  width: 100%;
+  max-width: 1200px;
+  padding: 20px;
+  color: white;
+  background-color: black;
+  font-size: 30px;
+}
+body {
+  margin: 50px 70px 60px 70px;
+  font-family: "Playfair Display", serif;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.site {
+  flex: 1;
+}
+.nav_list a{
+  font-size: 18px;
+}
+nav {
+  display: flex;
+  gap: 15px;
+  padding-top: 10px;
+  flex-wrap: wrap;
+}
+
+#active {
+  color: tomato;
+}
+
+a{
+  color: black;
+  text-decoration: none;
+}
+h2{
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+a:hover {
+  color: tomato;
+}
+
+.bluda {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 1200px;
+}
+.bludo {
+    display: flex;
+    flex-direction: column;
+
+    padding: 30px 40px;
+
+    border-radius: 35px;
+    background-color: white;
+
+    cursor: pointer;
+
+    filter: drop-shadow(
+        17px 19px 24px rgba(0, 0, 0, 0.13)
+    );
+}
+.bludo:hover {
+    border: 2px solid tomato;
+}
+.bludo button {
+  margin-top: 10px;
+  border-radius: 10px;
+  background-color: #f1eee9;
+  padding: 10px 30px;
+  cursor: pointer;
+}
+
+.bludo:hover button {
+    background-color: tomato;
+}
+
+.bludo img {
+    width: 100%;
+    border-radius: 35px;
+}
+
+.bludo .price {
+    font-size: 20px;
+}
+
+.bludo .dish-name {
+    font-size: 18px;
+}
+
+.bludo .weight {
+  color: gray;
+  margin-top: auto;
+}
+
+#contacts{
+    margin-top: 30px;
+    text-align: center;
+    color: white;
+    box-sizing: border-box;
+    background-color: black;
+    height: 75px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    bottom: 0;
+}
+#contacts a {
+    color: white;
+}
+#contacts a:hover {
+    color: tomato;
+}
+
+.order-form {
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.order-form h2 {
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+.form-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.order-block,
+.customer-block {
+    display: flex;
+    flex-direction: column;
+}
+
+.order-block h3,
+.customer-block h3 {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+.order-block label,
+.customer-block label {
+    margin-bottom: 6px;
+    font-size: 16px;
+}
+
+select,
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="time"],
+textarea {
+    width: 100%;
+    min-height: 42px;
+    margin-bottom: 18px;
+    padding: 8px 10px;
+    border: 1px solid #999;
+    border-radius: 4px;
+    font-family: "Playfair Display", serif;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.checkbox-row,
+.radio-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.checkbox-row input,
+.radio-row input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+}
+
+.checkbox-row label,
+.radio-row label {
+    margin: 0;
+}
+
+.delivery-title {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button[type="reset"] {
+    background: #ddd;
+}
+
+button[type="submit"] {
+    background: tomato;
+    color: white;
+}
+
+@media (max-width: 800px) {
+    .form-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+  h1 {
+    text-align: center;
+  }
+
+  nav {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nav_list a {
+    font-size: 22px;
+  }
+
+  section h2 {
+    text-align: center;
+  }
+
+  .bluda {
+    grid-template-columns: 1fr;
+  }
+}
