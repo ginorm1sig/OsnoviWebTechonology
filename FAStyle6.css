@@ -1,0 +1,770 @@
+@charset "UTF-8";
+
+/* =========================================
+   1. ОСНОВНЫЕ СТИЛИ
+   ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    line-height: 1.5;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 50px 70px 60px;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: "Playfair Display", serif;
+}
+
+h1 {
+    width: 100%;
+    max-width: 1200px;
+    padding: 20px;
+    color: white;
+    background-color: black;
+    font-size: 30px;
+}
+
+.site {
+    flex: 1;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-top: 10px;
+}
+
+.nav_list a {
+    font-size: 18px;
+}
+
+#active {
+    color: tomato;
+}
+
+a {
+    color: black;
+    text-decoration: none;
+}
+
+a:hover {
+    color: tomato;
+}
+
+h2 {
+    margin-top: 20px;
+    margin-bottom: 16px;
+}
+
+.menu-section {
+    margin-bottom: 34px;
+}
+
+/* =========================================
+   2. ДОСТУПНЫЕ ДЛЯ ЗАКАЗА КОМБО
+   ========================================= */
+
+/*
+   Блок начинается у того же левого края,
+   что и заголовки остальных разделов меню.
+*/
+.combo-section {
+    width: 100%;
+    margin: 0 0 34px;
+}
+
+/* Отступы заголовка совпадают с обычными h2. */
+.combo-section > h2 {
+    margin-top: 20px;
+    margin-bottom: 16px;
+}
+
+/*
+   Grid из трёх колонок.
+   Ширина и расстояние между колонками
+   совпадают с сеткой обычных блюд.
+*/
+.combo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+
+    width: 100%;
+    max-width: 1200px;
+    margin: 0;
+}
+
+/* Каждая карточка комбо — Flex-контейнер. */
+.combo-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 20px 16px;
+
+    border: 1px solid #e0e0e0;
+    border-radius: 14px;
+
+    background-color: white;
+}
+
+/* Заголовок комбо. */
+.combo-card h3 {
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid #e5e5e5;
+
+    color: #222;
+    font-size: 18px;
+    font-weight: normal;
+    text-align: center;
+}
+
+/*
+   Блюда внутри карточки размещаются
+   в один горизонтальный ряд.
+*/
+.combo-items {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 8px;
+    width: 100%;
+}
+
+/*
+   Каждая категория блюда — вертикальный Flex:
+   фотография сверху, подпись снизу.
+*/
+.combo-item {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+    min-width: 0;
+
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Используем твои существующие изображения из ЛР5. */
+.combo-item img {
+    display: block;
+    width: 100%;
+    max-width: 64px;
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover;
+    border-radius: 10px;
+
+    transition: transform 0.2s ease;
+}
+
+/*
+   Обязательный эффект при наведении
+   на фотографию: translateY и scale.
+*/
+.combo-item img:hover {
+    transform: translateY(-5px) scale(1.08);
+}
+
+/* Подписи выравниваются под фотографиями. */
+.combo-item span {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 3.75em;
+
+    font-size: clamp(10px, 0.9vw, 12px);
+    line-height: 1.3;
+    text-align: center;
+    overflow-wrap: break-word;
+}
+
+/* =========================================
+   3. ОТДЕЛЬНЫЙ БЛОК ДЕСЕРТА
+   ========================================= */
+
+.combo-dessert {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    width: 100%;
+    max-width: 1200px;
+    margin: 16px 0 0;
+    padding: 16px;
+
+    border: 1px solid #e0e0e0;
+    border-radius: 14px;
+    background-color: #fffaf6;
+}
+
+.combo-dessert > img {
+    display: block;
+    flex: 0 0 auto;
+
+    width: 82px;
+    height: 82px;
+
+    object-fit: cover;
+    border-radius: 10px;
+
+    transition: transform 0.2s ease;
+}
+
+.combo-dessert > img:hover {
+    transform: translateY(-5px) scale(1.08);
+}
+
+.combo-dessert-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+/* Подпись десерта: 16 px. */
+.combo-dessert-caption {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* Пояснение десерта: 14 px. */
+.combo-dessert-description {
+    font-size: 14px;
+}
+
+/* =========================================
+   4. ФИЛЬТРЫ МЕНЮ
+   ========================================= */
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.filter-btn {
+    padding: 8px 18px;
+
+    border: 1px solid #d8d8d8;
+    border-radius: 22px;
+
+    background: #f1eee9;
+    color: #222;
+
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    border-color: tomato;
+    background-color: tomato;
+    color: white;
+}
+
+/* =========================================
+   5. КАРТОЧКИ БЛЮД
+   ========================================= */
+
+.bluda {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+
+    width: 100%;
+    max-width: 1200px;
+}
+
+.bludo {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 24px;
+
+    border: 2px solid transparent;
+    border-radius: 28px;
+
+    background-color: white;
+    cursor: pointer;
+
+    filter: drop-shadow(8px 10px 18px rgba(0, 0, 0, 0.12));
+}
+
+.bludo:hover {
+    border-color: tomato;
+}
+
+/* Фотография блюда. */
+.bludo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+
+    object-fit: cover;
+
+    border-radius: 20px;
+    background-color: #f1eee9;
+}
+
+/* Цена блюда. */
+.bludo .price {
+    margin-top: 10px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Название блюда. */
+.bludo .dish-name {
+    margin-top: 4px;
+    font-size: 18px;
+}
+
+/* Вес или объём блюда. */
+.bludo .weight {
+    margin-top: auto;
+    padding-top: 10px;
+    color: gray;
+}
+
+/* Кнопка добавления блюда. */
+.bludo button {
+    margin-top: 12px;
+    padding: 10px 20px;
+
+    border: none;
+    border-radius: 10px;
+
+    background-color: #f1eee9;
+
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.bludo:hover button,
+.bludo button:hover {
+    background-color: tomato;
+    color: white;
+}
+
+/* =========================================
+   6. ФОРМА ОФОРМЛЕНИЯ ЗАКАЗА
+   ========================================= */
+
+.order-form {
+    width: 100%;
+    max-width: 1200px;
+    margin: 40px 0;
+}
+
+.order-form h2 {
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+/* Две колонки формы. */
+.form-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+/* Левая и правая колонки формы. */
+.order-block,
+.customer-block {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.order-block h3,
+.customer-block h3 {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+.order-block label,
+.customer-block label {
+    margin-bottom: 6px;
+    font-size: 16px;
+}
+
+/* Поля ввода. */
+select,
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="time"],
+textarea {
+    width: 100%;
+    min-height: 42px;
+
+    margin-bottom: 18px;
+    padding: 8px 10px;
+
+    border: 1px solid #999;
+    border-radius: 4px;
+
+    font-family: "Playfair Display", serif;
+    font-size: 16px;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Чекбокс и переключатели. */
+.checkbox-row,
+.radio-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.checkbox-row input,
+.radio-row input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.checkbox-row label,
+.radio-row label {
+    margin: 0;
+}
+
+.delivery-title {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+/* Кнопки формы. */
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.buttons button {
+    padding: 10px 25px;
+
+    border: none;
+    border-radius: 4px;
+
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button[type="reset"] {
+    background: #ddd;
+}
+
+button[type="submit"] {
+    background: tomato;
+    color: white;
+}
+
+/* =========================================
+   7. СОСТАВ ЗАКАЗА И СТОИМОСТЬ
+   ========================================= */
+
+#order-list {
+    margin-bottom: 12px;
+}
+
+.order-category {
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid #e2e2e2;
+}
+
+.order-category h4 {
+    margin-bottom: 4px;
+}
+
+#order-total {
+    margin: 10px 0 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* =========================================
+   8. УВЕДОМЛЕНИЕ ОБ ОШИБКЕ
+   ========================================= */
+
+/* Фон занимает всё окно браузера. */
+.order-notification-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.42);
+}
+
+/* Окно уведомления. */
+.order-notification {
+    width: min(440px, 100%);
+    padding: 28px 26px 24px;
+
+    border: 1px solid #e0e0e0;
+    border-radius: 14px;
+
+    background: white;
+
+    text-align: center;
+    animation: notification-appear 0.18s ease-out;
+}
+
+/* Текст ошибки. */
+.order-notification p {
+    margin-bottom: 22px;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+/* Кнопка «Окей». */
+.order-notification button {
+    min-width: 112px;
+    padding: 10px 24px;
+
+    border: 1px solid tomato;
+    border-radius: 6px;
+
+    background: tomato;
+    color: white;
+
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+
+    transition:
+        background-color 0.18s ease,
+        color 0.18s ease,
+        border-color 0.18s ease;
+}
+
+/* При наведении изменяются фон и цвет текста. */
+.order-notification button:hover,
+.order-notification button:focus-visible {
+    border-color: #333;
+    background: #333;
+    color: white;
+}
+
+/* Анимация появления уведомления. */
+@keyframes notification-appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* =========================================
+   9. ПОДВАЛ
+   ========================================= */
+
+#contacts {
+    min-height: 75px;
+    margin-top: 30px;
+    padding: 16px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    background-color: black;
+    color: white;
+    text-align: center;
+}
+
+#contacts a {
+    color: white;
+}
+
+#contacts a:hover {
+    color: tomato;
+}
+
+/* =========================================
+   10. АДАПТИВНОСТЬ: ПЛАНШЕТЫ
+   ========================================= */
+
+@media (max-width: 1000px) {
+    body {
+        margin: 32px 32px 40px;
+    }
+
+    .bluda {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .form-columns {
+        gap: 24px;
+    }
+
+    .combo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .combo-card {
+        padding: 18px 12px;
+    }
+
+    .combo-items {
+        gap: 6px;
+    }
+
+    .combo-item img {
+        max-width: 58px;
+    }
+}
+
+/* =========================================
+   11. АДАПТИВНОСТЬ: НЕБОЛЬШИЕ ЭКРАНЫ
+   ========================================= */
+
+@media (max-width: 800px) {
+    .form-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   12. АДАПТИВНОСТЬ: ТЕЛЕФОНЫ
+   ========================================= */
+
+@media (max-width: 600px) {
+    body {
+        margin: 18px 14px 28px;
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .nav_list a {
+        font-size: 22px;
+    }
+
+    section h2 {
+        text-align: center;
+    }
+
+    .filters {
+        justify-content: center;
+    }
+
+    .bluda {
+        grid-template-columns: 1fr;
+    }
+
+    .bludo {
+        padding: 20px;
+    }
+
+    .combo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .combo-card {
+        padding: 20px 16px;
+    }
+
+    .combo-items {
+        gap: 10px;
+    }
+
+    .combo-item {
+        font-size: 12px;
+    }
+
+    .combo-item img {
+        max-width: 64px;
+    }
+
+    .combo-item span {
+        font-size: 12px;
+    }
+
+    .combo-dessert {
+        gap: 14px;
+        padding: 14px;
+    }
+
+    .combo-dessert > img {
+        width: 72px;
+        height: 72px;
+    }
+
+    .order-form {
+        margin: 30px 0;
+    }
+
+    .order-notification {
+        padding: 24px 18px 20px;
+    }
+}
+
+/* =========================================
+   13. УМЕНЬШЕНИЕ АНИМАЦИИ
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .combo-item img,
+    .combo-dessert > img,
+    .order-notification button {
+        transition: none;
+    }
+
+    .order-notification {
+        animation: none;
+    }
+}
