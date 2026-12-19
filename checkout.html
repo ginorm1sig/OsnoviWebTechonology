@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex">
+
+    <title>Оформление заказа | FoodConstruct.com</title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Slabo+13px&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/FAStyle8.css">
+
+    <script src="scripts/dishes5.js" defer></script>
+    <script src="scripts/menu5.js" defer></script>
+    <script src="scripts/filters5.js" defer></script>
+    <script src="scripts/order5.js" defer></script>
+
+</head>
+
+<body data-page="checkout">
+
+    <header class="header">
+
+        <h1 class="header__title">Food Construct</h1>
+
+        <nav class="nav_list">
+
+            <a href="FrolovAleksii_lab1.html">
+                О нас
+            </a>
+
+            <a href="FrolovAleksii_lab8.html">
+                Собрать ланч
+            </a>
+
+            <a href="checkout.html" id="active">
+                Оформить заказ
+            </a>
+
+            <a href="about.html">
+                Заказы
+            </a>
+
+            <a href="#contacts">
+                Контакты
+            </a>
+
+        </nav>
+
+    </header>
+
+    <main class="site">
+
+        <p id="status" role="status">
+            Загрузка состава заказа...
+        </p>
+
+        <!-- Состав заказа -->
+
+        <section class="cart-section">
+
+            <h2>Состав заказа</h2>
+
+            <p id="cart-empty" hidden>
+
+                Ничего не выбрано. Чтобы добавить блюда
+                в заказ, перейдите на страницу
+
+                <a href="FrolovAleksii_lab8.html">Собрать ланч</a>.
+
+            </p>
+
+            <div class="bluda" id="cart-cards"></div>
+
+        </section>
+
+        <!-- Форма оформления заказа -->
+
+        <section class="order-form">
+
+            <h2>Оформление заказа</h2>
+
+            <form id="order-form"
+                  method="post"
+                  novalidate>
+
+                <div class="form-columns">
+
+                    <!-- Левая колонка -->
+
+                    <div class="order-block">
+
+                        <h3>Ваш заказ</h3>
+
+                        <div id="order-list"></div>
+
+                        <div id="order-total">
+
+                            Стоимость заказа:
+
+                            <span id="total-price">0</span> ₽
+
+                        </div>
+
+                        <label for="comment">
+                            Комментарий к заказу
+                        </label>
+
+                        <textarea
+                            name="comment"
+                            id="comment"
+                            rows="5"
+                            placeholder="Например, убрать лук"
+                        ></textarea>
+
+                    </div>
+
+                    <!-- Правая колонка -->
+
+                    <div class="customer-block">
+
+                        <h3>Ваши данные</h3>
+
+                        <label for="name">Имя</label>
+
+                        <input
+                            type="text"
+                            name="full_name"
+                            id="name"
+                            placeholder="Ваше имя"
+                            autocomplete="name"
+                            required
+                        >
+
+                        <label for="email">Email</label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            id="email"
+                            placeholder="example@mail.ru"
+                            autocomplete="email"
+                            required
+                        >
+
+                        <div class="checkbox-row">
+
+                            <input
+                                type="checkbox"
+                                name="subscribe"
+                                id="newsletter"
+                                value="1"
+                                checked
+                            >
+
+                            <label for="newsletter">
+
+                                Получать информацию о новых
+                                блюдах и акциях
+
+                            </label>
+
+                        </div>
+
+                        <label for="phone">
+                            Телефон
+                        </label>
+
+                        <input
+                            type="tel"
+                            name="phone"
+                            id="phone"
+                            placeholder="+7 (___) ___-__-__"
+                            autocomplete="tel"
+                            required
+                        >
+
+                        <label for="address">
+                            Адрес доставки
+                        </label>
+
+                        <input
+                            type="text"
+                            name="delivery_address"
+                            id="address"
+                            placeholder="Улица, дом, квартира"
+                            autocomplete="street-address"
+                            required
+                        >
+
+                        <p class="delivery-title">
+                            Время доставки
+                        </p>
+
+                        <div class="radio-row">
+
+                            <input
+                                type="radio"
+                                name="delivery_type"
+                                id="asap"
+                                value="now"
+                                required
+                                checked
+                            >
+
+                            <label for="asap">
+                                Как можно скорее
+                            </label>
+
+                        </div>
+
+                        <div class="radio-row">
+
+                            <input
+                                type="radio"
+                                name="delivery_type"
+                                id="exact-time"
+                                value="by_time"
+                            >
+
+                            <label for="exact-time">
+                                К указанному времени
+                            </label>
+
+                        </div>
+
+                        <label for="delivery-time">
+                            Укажите время доставки
+                        </label>
+
+                        <input
+                            type="time"
+                            name="delivery_time"
+                            id="delivery-time"
+                            min="07:00"
+                            max="23:00"
+                            step="300"
+                            disabled
+                        >
+
+                        <p class="delivery-hint">
+
+                            Доставка осуществляется с
+                            07:00 до 23:00.
+
+                        </p>
+
+                        <div class="buttons">
+
+                            <button type="reset">
+                                Сбросить
+                            </button>
+
+                            <button type="submit" disabled>
+                                Отправить
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer id="contacts">
+
+        <p class="contact1">
+            Позвонить нам:&nbsp;
+        </p>
+
+        <a href="tel:+70000000000">
+            +7-000-000-00-00
+        </a>
+
+    </footer>
+
+</body>
+</html>

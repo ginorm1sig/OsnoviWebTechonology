@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex">
+
+    <title>Лабораторная работа № 8 | FoodConstruct.com</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Slabo+13px&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/FAStyle8.css">
+
+    <script src="scripts/dishes5.js" defer></script>
+    <script src="scripts/menu5.js" defer></script>
+    <script src="scripts/filters5.js" defer></script>
+    <script src="scripts/order5.js" defer></script>
+</head>
+
+<body data-page="menu">
+
+    <header class="header">
+
+        <h1 class="header__title">Food Construct</h1>
+
+        <nav class="nav_list">
+
+            <a href="FrolovAleksii_lab1.html">О нас</a>
+
+            <a href="FrolovAleksii_lab8.html" id="active">
+                Собрать ланч
+            </a>
+
+            <a href="checkout.html">
+                Оформить заказ
+            </a>
+
+            <a href="about.html">Заказы</a>
+
+            <a href="#contacts">Контакты</a>
+
+        </nav>
+
+    </header>
+
+    <main class="site">
+
+        <p id="status" role="status">
+            Загрузка меню с сервера...
+        </p>
+
+        <!-- Доступные комбо -->
+
+        <section class="combo-section"
+                 aria-labelledby="combo-title">
+
+            <h2 id="combo-title">
+                Доступные для заказа комбо
+            </h2>
+
+            <div class="combo-grid" id="combo-grid"></div>
+
+            <aside class="combo-dessert"
+                   id="combo-dessert"
+                   hidden>
+            </aside>
+
+        </section>
+
+        <!-- Супы -->
+
+        <section class="menu-section"
+                 data-category-section="soup">
+
+            <h2>Выберите суп</h2>
+
+            <div class="filters">
+
+                <button type="button"
+                        class="filter-btn"
+                        data-kind="fish">
+                    Рыбный
+                </button>
+
+                <button type="button"
+                        class="filter-btn"
+                        data-kind="meat">
+                    Мясной
+                </button>
+
+                <button type="button"
+                        class="filter-btn"
+                        data-kind="veg">
+                    Вегетарианский
+                </button>
+
+            </div>
+
+            <div class="bluda"
+                 data-menu-category="soup">
+            </div>
+
+        </section>
+
+        <!-- Главные блюда -->
+
+        <section class="menu-section"
+                 data-category-section="main">
+
+            <h2>Выберите главное блюдо</h2>
+
+            <div class="filters">
+
+                <button type="button"
+                        class="filter-btn"
+                        data-kind="fish">
+                    Рыбное
+                </button>
+
+                <button type="button"
+                        class="filter-btn"
+                        data-kind="meat">
+                    Мясное
+                </button>
+
+                <button type="button"
+                        class="filter-btn"
+                        data-kind="veg">
+                    Вегетарианское
+                </button>
+
+            </div>
+
+            <div class="bluda"
+                 data-menu-category="main">
+            </div>
+
+        </section>
+
+        <!-- Салаты и стартеры -->
+
+        <section class="menu-section"
+                 data-category-section="salad">
+
+            <h2>Выберите салат или стартер</h2>
+
+            <div class="filters">
+
+                <button type="button"
+                        class="filter-btn"
+                        data-kind="fish">
+                    Рыбный
+                </button>
+
+                <button type="button"
+                        class="filter-btn"
+                        data-kind="meat">
+                    Мясной
+                </button>
+
+                <button type="button"
+                        class="filter-btn"
+                        data-kind="veg">
+                    Вегетарианский
+                </button>
+
+            </div>
+
+            <div class="bluda"
+                 data-menu-category="salad">
+            </div>
+
+        </section>
+
+        <!-- Напитки -->
+
+        <section class="menu-section"
+                 data-category-section="drink">
+
+            <h2>Выберите напиток</h2>
+
+            <div class="filters">
+
+                <button type="button"
+                        class="filter-btn"
+                        data-kind="cold">
+                    Холодный
+                </button>
+
+                <button type="button"
+                        class="filter-btn"
+                        data-kind="hot">
+                    Горячий
+                </button>
+
+            </div>
+
+            <div class="bluda"
+                 data-menu-category="drink">
+            </div>
+
+        </section>
+
+        <!-- Десерты -->
+
+        <section class="menu-section"
+                 data-category-section="dessert">
+
+            <h2>Выберите десерт</h2>
+
+            <div class="filters">
+
+                <button type="button"
+                        class="filter-btn"
+                        data-kind="small">
+                    Маленькая порция
+                </button>
+
+                <button type="button"
+                        class="filter-btn"
+                        data-kind="medium">
+                    Средняя порция
+                </button>
+
+                <button type="button"
+                        class="filter-btn"
+                        data-kind="large">
+                    Большая порция
+                </button>
+
+            </div>
+
+            <div class="bluda"
+                 data-menu-category="dessert">
+            </div>
+
+        </section>
+
+        <!-- Панель перехода к оформлению заказа -->
+
+        <section class="checkout-panel"
+                 id="checkout-panel"
+                 hidden>
+
+            <div class="checkout-info">
+
+                <p class="checkout-total">
+
+                    Стоимость заказа:
+
+                    <span id="panel-total">0</span> ₽
+
+                </p>
+
+                <p id="combo-message"
+                   aria-live="polite">
+                </p>
+
+            </div>
+
+            <a class="checkout-link"
+               id="checkout-link"
+               aria-disabled="true">
+
+                Перейти к оформлению
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer id="contacts">
+
+        <p class="contact1">
+            Позвонить нам:&nbsp;
+        </p>
+
+        <a href="tel:+70000000000">
+            +7-000-000-00-00
+        </a>
+
+    </footer>
+
+</body>
+</html>
